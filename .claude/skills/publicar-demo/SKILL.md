@@ -27,6 +27,10 @@ O site online (https://pedro-santos-dev-alt.github.io/nome-do-cafe/) é a pasta 
 - Vê o separador Actions do repositório do portefólio. A 30/12/2026 a publicação ficou horas na fila, durante uma avaria do GitHub Actions. Consulta https://www.githubstatus.com antes de mexer no código.
 - Uma publicação antiga que arranque tarde pode repor uma versão anterior. Nesse caso, volta a publicar a atual.
 
+## Cloudflare
+
+Este repositório está ligado ao Workers Builds da Cloudflare, mas a demonstração não é publicada por aí: falta a configuração (ver "Problemas conhecidos" no `CLAUDE.md`). Não a juntes sem o Pedro decidir.
+
 ## Se o endereço mudar
 
 Atualiza `canonical`, `og:url` e `og:image` no `index.html`, e o link no `README.md` e no `CLAUDE.md`.

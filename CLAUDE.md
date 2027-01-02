@@ -49,7 +49,8 @@ npm run preview      # mostra o dist/
 
 - Testado com Node 22. O aviso de que `theme-init.js` "can't be bundled" é esperado.
 - **Não há testes automáticos nem lint.** Corre o `build` e segue a skill `verificar-site`.
-- **Publicar:** o site sai da pasta `nome-do-cafe/` de outro repositório, o do portefólio. Segue a skill `publicar-demo`. Juntar código ao `main` daqui não publica nada.
+- **Publicar:** o site sai da pasta `nome-do-cafe/` de outro repositório, o do portefólio. Segue a skill `publicar-demo`. Juntar código ao `main` daqui não atualiza esse endereço.
+- **Cloudflare:** este repositório também está ligado ao Workers Builds da Cloudflare, que tenta publicar cada envio. Vê os problemas conhecidos antes de juntar um `wrangler.jsonc`.
 
 ## Convenções de código
 
@@ -70,6 +71,7 @@ npm run preview      # mostra o dist/
 
 ## Problemas conhecidos
 
+- O check "Workers Builds: site-eventos-cafe" falhou no pull request 1 (2/1/2027) e nada foi publicado na Cloudflare. Causa provável: falta um `wrangler.jsonc` a apontar para `dist/`. O `wrangler` dá esse erro também no `main`, mas o registo da Cloudflare não foi consultado. Com essa configuração, a Cloudflare passa a poder publicar o site: é uma decisão do Pedro.
 - Os pedidos ficam no navegador de quem os faz: um pedido feito no telemóvel não aparece noutro computador.
 - A área do dono abre sem palavra-passe. Não pôr dados reais antes de haver início de sessão.
 - O GitHub Pages ignora o `_headers`, por isso os cabeçalhos de segurança não estão ativos no site online.
