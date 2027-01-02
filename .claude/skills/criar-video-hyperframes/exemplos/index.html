@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Demonstração do site de eventos</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "PoppinsLocal"; font-weight: 500; src: url("assets/fonts/poppins-latin-500-normal.woff2") format("woff2"); }
+      @font-face { font-family: "PoppinsLocal"; font-weight: 600; src: url("assets/fonts/poppins-latin-600-normal.woff2") format("woff2"); }
+      @font-face { font-family: "PoppinsLocal"; font-weight: 800; src: url("assets/fonts/poppins-latin-800-normal.woff2") format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #10231b; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "PoppinsLocal", sans-serif; color: #fff; }
+      .cena { position: absolute; inset: 0; overflow: hidden; }
+      #cA { background: #10231b; z-index: 1; }
+      #cB { background: #e4f1ea; z-index: 2; }
+      #cC { background: #084c35; z-index: 3; }
+      #cD { background: #10231b; z-index: 4; }
+      #cE { background: #07553a; z-index: 5; }
+      .abs { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+      .tel { width: 1080px; height: 2214px; }
+      .tel .corpo { position: absolute; inset: -30px; border-radius: 138px; background: #050a08; box-shadow: 0 0 0 5px #3c5046, 0 60px 120px rgba(0, 0, 0, 0.45); }
+      .tel .ecra { position: absolute; inset: 0; border-radius: 110px; overflow: hidden; background: #0b6e4a; }
+      .pc { width: 1280px; height: 800px; }
+      .pc .corpo { position: absolute; inset: -24px -24px -30px; border-radius: 34px; background: #050a08; box-shadow: 0 0 0 4px #3c5046, 0 60px 120px rgba(0, 0, 0, 0.4); }
+      .pc .base { position: absolute; left: -120px; right: -120px; top: 826px; height: 34px; border-radius: 6px 6px 34px 34px; background: #7f9087; }
+      .pc .ecra { position: absolute; inset: 0; border-radius: 12px; overflow: hidden; background: #fff; }
+      #d-rolo img, #d-rolo2 img { clip-path: inset(0px 0px 9px 0px); }
+      .ecra img, .ecra video { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; }
+      .leg { position: absolute; left: 96px; top: 322px; width: 900px; font-weight: 800; font-size: 88px; line-height: 1.1; letter-spacing: -0.035em; z-index: 40; }
+      .leg.tinta { color: #10231b; }
+      .leg.longa { font-size: 78px; }
+      .balcao { position: absolute; left: -3000px; top: 858px; width: 7300px; height: 4000px; background: linear-gradient(#8a5230 0 46px, #5a2f16 46px); }
+      .w { position: relative; display: inline-block; margin-right: 0.27em; }
+      .w i { position: absolute; inset: 0.03em -0.07em -0.01em -0.07em; background: #ffc629; border-radius: 14px; }
+      .w b { position: relative; font-weight: 800; }
+      .rec { background-repeat: no-repeat; border-radius: 30px; box-shadow: 0 34px 80px rgba(3, 25, 17, 0.42); }
+      .cartao { width: 320px; overflow: hidden; border-radius: 12px; box-shadow: 0 12px 30px rgba(16, 35, 27, 0.3); }
+      .cartao img { display: block; width: 324px; margin: -2px; }
+      #selo { position: absolute; left: 96px; top: 214px; z-index: 60; padding: 7px 20px; border-radius: 99px; background: #10231b; color: #fff; font-weight: 600; font-size: 28px; line-height: 1.3; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22); }
+      .dedo { width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: rgba(255, 255, 255, 0.55); border: 6px solid #10231b; z-index: 30; transform-origin: 50% 50%; }
+      .seta { width: 78px; height: 96px; z-index: 50; transform-origin: 8px 6px; }
+      #bolao { left: 0; top: 0; width: 2300px; height: 2300px; z-index: 50; transform-origin: 50% 50%; }
+      .amigo { width: 430px; height: 430px; transform-origin: 50% 50%; }
+      #fim-t { position: absolute; left: 96px; top: 330px; width: 890px; font-weight: 800; font-size: 136px; line-height: 0.98; letter-spacing: -0.045em; }
+      #fim-l { position: absolute; left: 96px; top: 640px; padding: 14px 34px 16px; border-radius: 12px; background: #ffc629; color: #10231b; font-weight: 800; font-size: 78px; letter-spacing: -0.03em; line-height: 1.15; }
+      #fim-n { position: absolute; left: 96px; top: 792px; font-weight: 500; font-size: 36px; }
+      .cobre { position: absolute; left: 0; width: 100%; background: #084c35; }
+      video.cheio { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="1080" data-height="1920">
+      <!-- A: entrada, telemóvel e computador lado a lado -->
+      <div class="cena" id="cA">
+        <div class="abs pc" id="a-pc"><div class="balcao"></div><div class="corpo"></div><div class="base"></div><div class="ecra">
+          <video id="v-pc" class="clip" src="assets/cap/mesa-pc.mp4" muted playsinline data-start="2.5" data-duration="5" data-track-index="2"></video>
+        </div></div>
+        <div class="abs tel" id="a-tel"><div class="corpo"></div><div class="ecra">
+          <video id="v-tel" class="clip" src="assets/cap/mesa-tel.mp4" muted playsinline data-start="0" data-duration="7.5" data-track-index="1"></video>
+        </div></div>
+      </div>
+
+      <!-- B: o espaço -->
+      <div class="cena" id="cB">
+        <div class="abs amigo" id="am1"></div><div class="abs amigo" id="am2"></div><div class="abs amigo" id="am3"></div>
+        <div class="abs cartao" id="b-bilhar"><img src="assets/cap/c-bilhar.png" alt="" /></div>
+        <div class="abs cartao" id="b-setas"><img src="assets/cap/c-setas.png" alt="" /></div>
+        <div class="abs cartao" id="b-bar"><img src="assets/cap/c-bar.png" alt="" /></div>
+      </div>
+
+      <!-- C: tipos de evento -->
+      <div class="cena" id="cC">
+        <div class="abs" id="c-lista"><img src="assets/cap/tipos.png" alt="" style="display: block; width: 880px" /></div>
+        <div class="cobre" style="top: 0; height: 640px"></div>
+        <div class="abs dedo" id="c-dedo"></div>
+      </div>
+
+      <!-- D: pedido no telemóvel e área do dono no computador -->
+      <div class="cena" id="cD">
+        <div class="cena" id="d-verde" style="background: #0b6e4a"></div>
+        <div class="cena" id="d-claro" style="background: #cfe5d9"></div>
+        <div class="abs pc" id="d-pc"><div class="balcao"></div><div class="corpo"></div><div class="base"></div><div class="ecra">
+          <img id="p-ped0" src="assets/cap/d-pedidos0.png" alt="" /><img id="p-ped1" src="assets/cap/d-pedidos1.png" alt="" />
+          <img id="p-cal0" src="assets/cap/d-cal0.png" alt="" /><img id="p-cal1" src="assets/cap/d-cal1.png" alt="" /><img id="p-cal2" src="assets/cap/d-cal2.png" alt="" />
+          <img id="p-his0" src="assets/cap/d-hist0.png" alt="" /><img id="p-his1" src="assets/cap/d-hist1.png" alt="" />
+          <img id="p-lem0" src="assets/cap/d-lem0.png" alt="" /><img id="p-lem1" src="assets/cap/d-lem1.png" alt="" />
+        </div></div>
+        <div class="abs" id="d-topo" style="width: 1080px; height: 636px; background: #cfe5d9"></div>
+        <div class="abs tel" id="d-tel"><div class="corpo"></div><div class="ecra"><div class="abs" id="d-rolo" style="width: 1080px; height: 6700px">
+          <img id="f0" src="assets/cap/m0.png" alt="" /><img id="f1" src="assets/cap/m1.png" alt="" /><img id="f2" src="assets/cap/m2.png" alt="" /><img id="f3" src="assets/cap/m3.png" alt="" />
+          <img id="f4" src="assets/cap/m4.png" alt="" /><img id="f5" src="assets/cap/m5.png" alt="" /><img id="f6" src="assets/cap/m6.png" alt="" /><img id="f7" src="assets/cap/m7.png" alt="" />
+        </div></div></div>
+        <div class="abs tel" id="d-tel2"><div class="corpo"></div><div class="ecra"><div class="abs" id="d-rolo2" style="width: 1080px; height: 6700px"><img id="n0" src="assets/cap/n0.png" alt="" /><img id="n1" src="assets/cap/n1.png" alt="" /></div></div></div>
+        <div class="abs rec" id="r-pedido"></div>
+        <div class="abs rec" id="r-aviso"></div>
+        <div class="abs rec" id="r-aside"></div>
+        <div class="abs rec" id="r-aviso2"></div>
+        <div class="abs rec" id="r-email"></div>
+        <div class="abs rec" id="r-zap"></div>
+        <div class="abs dedo" id="d-dedo"></div>
+        <svg class="abs seta" id="d-seta" viewBox="0 0 39 48"><path d="M4 3v34l8.500-8 6 14 7-3-6-13.500h12z" fill="#10231b" stroke="#fff" stroke-width="3" stroke-linejoin="round" /></svg>
+      </div>
+
+      <!-- E: fim, com a mesa do site a arrumar as bolas -->
+      <div class="cena" id="cE">
+        <video id="v-volta" class="clip cheio" src="assets/cap/mesa-volta.mp4" muted playsinline data-start="53" data-duration="3.6" data-track-index="1"></video>
+        <img id="v-pausa" class="clip cheio" src="assets/cap/mesa-pausa.png" alt="" data-start="56.5" data-duration="1.1" data-track-index="2" style="position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 0" />
+        <video id="v-fim" class="clip cheio" src="assets/cap/mesa-fim.mp4" muted playsinline data-start="57.5" data-duration="2.5" data-track-index="1"></video>
+        <div id="fim-t">Marca a tua festa</div>
+        <div id="fim-l">nomedocafe.pt</div>
+        <div id="fim-n">Endereço de exemplo</div>
+      </div>
+
+      <div id="legendas"></div>
+      <div class="abs" id="bolao"></div>
+      <div id="selo">Demonstração, dados de exemplo</div>
+
+      <audio id="musica" src="assets/musica.wav" data-start="0" data-duration="60" data-track-index="8" data-volume="1"></audio>
+      <audio id="efeitos" src="assets/efeitos.wav" data-start="0" data-duration="60" data-track-index="9" data-volume="1"></audio>
+    </div>
+
+    <script>
+      const $ = (s) => document.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+
+      /* Bola do próprio site (Bola.tsx). */
+      const CORES = ["#ffc629", "#1f55b5", "#d62839", "#5b3391", "#f07a1a", "#178a55", "#7d1f2f", "#1b1b1f"];
+      const bola = (n) => {
+        const c = CORES[(n - 1) % 8], r = n > 8;
+        return `<svg viewBox="-51 -51 102 102" width="100%" height="100%" style="display:block"><circle r="50" fill="${r ? "#fff" : c}"/>${r ? `<path d="M-43.3-25H43.3A50 50 0 0 1 43.3 25H-43.3A50 50 0 0 1-43.3-25Z" fill="${c}"/>` : ""}<path d="M50 0A50 50 0 0 1-32 38.4 58 58 0 0 0 38.4-32 50 50 0 0 1 50 0Z" fill="#000" opacity=".2"/><circle r="25" fill="#fff"/><text text-anchor="middle" y="11" font-size="31" font-weight="800" fill="#10231b" font-family="PoppinsLocal">${n}</text></svg>`;
+      };
+      $("#bolao").innerHTML = bola(1);
+      [["#am1", 9], ["#am2", 2], ["#am3", 5]].forEach(([s, n]) => ($(s).innerHTML = bola(n)));
+
+      /* Legendas palavra a palavra. t = início, passo = segundos por palavra, fim = saída. */
+      const LEG = [
+        { t: 3.0, passo: 0.25, fim: 5.0, x: "O teu café com marcações online" },
+        { t: 5.1, passo: 0.25, fim: 6.75, x: "No telemóvel e no computador" },
+        { t: 7.25, passo: 0.25, fim: 8.9, x: "Tu trazes os amigos.", tinta: 1 },
+        { em: [9, 9.12, 9.8, 9.97, 10.7, 10.83, 10.97, 11.75, 12, 12.25], t: 9, fim: 13.0, x: "A mesa, o alvo e os petiscos já cá estão.", tinta: 1 },
+        { em: [13.35, 14, 15], t: 13.35, fim: 16.7, x: "Aniversários Torneios Convívios" },
+        { t: 17.25, passo: 0.25, fim: 19.5, x: "Escolhes o dia" },
+        { em: [19.7, 20.2, 20.4, 21.5, 21.65, 22.4, 22.55, 22.8, 23.05], t: 19.7, fim: 24.3, x: "Escolhes a hora, a zona e quantas pessoas vão." },
+        { t: 24.5, passo: 0.25, fim: 26.7, x: "Pedes um lembrete para o ano" },
+        { t: 26.8, passo: 0.25, fim: 28.1, x: "Envias o pedido" },
+        { t: 28.3, passo: 0.25, fim: 30.0, x: "Falta o café aceitar" },
+        { t: 30.3, passo: 0.25, fim: 32.4, x: "O pedido chega à área do dono", tinta: 1 },
+        { t: 32.6, passo: 0.25, fim: 34.4, x: "O café responde", tinta: 1 },
+        { t: 34.6, passo: 0.25, fim: 36.9, x: "Aceita ou recusa cada pedido", tinta: 1 },
+        { t: 37.3, passo: 0.25, fim: 43.0, x: "Bloqueia um dia com dois cliques", tinta: 1 },
+        { t: 43.2, passo: 0.2, fim: 45.8, x: "Consulta o histórico de eventos", tinta: 1 },
+        { t: 46.1, passo: 0.25, fim: 48.9, x: "Um ano depois, avisamos-te", tinta: 1 },
+        { em: [49.1, 49.35, 49.6, 50.3, 50.55], t: 49.1, fim: 52.95, x: "Lembrete por e-mail e WhatsApp", tinta: 1 },
+      ];
+      LEG.forEach((l, k) => {
+        const g = document.createElement("div");
+        g.className = "leg" + (l.tinta ? " tinta" : "") + (l.x.length > 38 ? " longa" : "");
+        g.id = "leg" + k;
+        l.x.split(" ").forEach((p, i) => { g.insertAdjacentHTML("beforeend", `<span class="w" id="w${k}-${i}"><i></i><b>${p}</b></span>`); });
+        $("#legendas").appendChild(g);
+        const n = l.x.split(" ").length, em = (i) => (l.em ? l.em[i] : l.t + i * l.passo);
+        tl.set(g, { autoAlpha: 0 }, 0).set(g, { autoAlpha: 1 }, l.t).set(g, { autoAlpha: 0 }, l.fim);
+        for (let i = 0; i < n; i++) {
+          const w = `#w${k}-${i}`, a = em(i), z = i + 1 < n ? em(i + 1) : Math.min(a + 0.6, l.fim);
+          tl.set(w, { opacity: 0 }, 0).set(`${w} i`, { opacity: 0 }, 0);
+          tl.set(w, { opacity: 1 }, a).set(`${w} i`, { opacity: 1 }, a).fromTo(w, { scale: 0.86 }, { scale: 1, duration: 0.16, ease: "power3.out", immediateRender: false }, a);
+          if (l.tinta !== 1) tl.set(`${w} b`, { color: "#10231b" }, a).set(`${w} b`, { color: "#ffffff" }, z);
+          tl.set(`${w} i`, { opacity: 0 }, z);
+        }
+      });
+
+      /* Passagem com a bola: a bola grande rola e destapa a cena seguinte. */
+      const passagem = (cena, t, sentido) => {
+        const d = 0.7, a = sentido > 0 ? -2300 : 1080, b = sentido > 0 ? 1080 : -2300;
+        tl.set("#bolao", { autoAlpha: 1 }, t).set("#bolao", { autoAlpha: 0 }, t + d);
+        tl.fromTo("#bolao", { x: a, y: -190, rotation: 0 }, { x: b, rotation: sentido * 170, duration: d, ease: "power1.inOut", immediateRender: false }, t);
+        /* O recorte acompanha o centro da bola. */
+        const o = { v: 0 };
+        const c = (v) => { const x = a + (b - a) * v + 1150; return sentido > 0 ? `inset(0px ${Math.max(0, 1080 - x)}px 0px 0px)` : `inset(0px 0px 0px ${Math.max(0, x)}px)`; };
+        const ease = gsap.parseEase("power1.inOut"), N = 14;
+        tl.set(cena, { autoAlpha: 1, clipPath: c(0) }, t);
+        for (let i = 0; i < N; i++) tl.fromTo(cena, { clipPath: c(ease(i / N)) }, { clipPath: c(ease((i + 1) / N)), duration: d / N, ease: "none", immediateRender: false }, t + (i * d) / N);
+        tl.set(cena, { clipPath: "inset(0px 0px 0px 0px)" }, t + d);
+      };
+      gsap.set("#bolao", { autoAlpha: 0, x: -2300, y: -190 });
+      ["#cB", "#cC", "#cD", "#cE"].forEach((c) => gsap.set(c, { autoAlpha: 0 }));
+
+      /* ---------- A: 0 a 7 ---------- */
+      gsap.set("#a-tel", { x: 0, y: -130, scale: 1 });
+      gsap.set("#a-pc", { x: 40, y: 2100, scale: 0.64 });
+      tl.fromTo("#a-tel", { scale: 1.03, x: -16, y: -159 }, { scale: 1, x: 0, y: -130, duration: 0.45, ease: "expo.out", immediateRender: false }, 1.0);
+      tl.to("#a-tel", { x: 640, y: 960, scale: 0.36, duration: 0.85, ease: "power3.inOut" }, 2.45);
+      tl.to("#a-pc", { x: 40, y: 690, scale: 0.64, duration: 0.8, ease: "expo.out" }, 2.85);
+      tl.to("#a-pc", { x: 230, y: 640, scale: 0.62, duration: 0.7, ease: "power2.inOut" }, 5.0);
+      tl.to("#a-tel", { x: 90, y: 800, scale: 0.42, duration: 0.7, ease: "power2.inOut" }, 5.0);
+
+      /* ---------- B: 6.75 a 13 ---------- */
+      passagem("#cB", 6.7, 1);
+      [["#am1", 90, 660, 7.3], ["#am2", 325, 1040, 7.5], ["#am3", 560, 660, 7.7]].forEach(([s, x, y, t], i) => {
+        gsap.set(s, { x: 1200, y, rotation: 0 });
+        tl.fromTo(s, { x: 1200, rotation: 260 }, { x, rotation: 0, duration: 0.7, ease: "power3.out", immediateRender: false }, t);
+        tl.to(s, { x: -560, rotation: -260, duration: 0.4, ease: "power2.in" }, 8.62 + i * 0.05);
+      });
+      const larg = 2.7;
+      gsap.set("#b-bilhar", { x: 1200, y: 640, scale: larg, rotation: 8 });
+      gsap.set("#b-setas", { x: 108, y: 2000, scale: larg * 0.86, rotation: -6 });
+      gsap.set("#b-bar", { x: -1000, y: 700, scale: larg, rotation: -8 });
+      tl.to("#b-bilhar", { x: 108, rotation: 0, duration: 0.5, ease: "expo.out" }, 9.0);
+      tl.to("#b-bilhar", { scale: larg * 0.94, x: 134, y: 610, duration: 0.4, ease: "power2.out" }, 9.95);
+      tl.to("#b-setas", { x: 165, y: 640, rotation: 0, duration: 0.5, ease: "expo.out" }, 9.95);
+      tl.to("#b-bar", { x: 108, y: 700, rotation: 0, duration: 0.5, ease: "expo.out" }, 10.95);
+      /* As três peças abrem lado a lado. */
+      tl.to("#b-bilhar", { x: 96, y: 640, scale: 1.36, duration: 0.55, ease: "power3.inOut" }, 11.7);
+      tl.to("#b-bar", { x: 96, y: 1062, scale: 1.36, duration: 0.55, ease: "power3.inOut" }, 11.7);
+      tl.to("#b-setas", { x: 556, y: 640, scale: 1.36, duration: 0.55, ease: "power3.inOut" }, 11.7);
+
+      /* ---------- C: 13 a 17 ---------- */
+      tl.set("#cC", { autoAlpha: 1 }, 12.95).fromTo("#cC", { yPercent: 100 }, { yPercent: 0, duration: 0.45, ease: "expo.out", immediateRender: false }, 12.95);
+      const E = 2.75, topo = 660;
+      gsap.set("#c-lista", { x: 100, y: topo });
+      /* aniversário (0), torneio (580.6), convívio (393.8), aniversário */
+      tl.to("#c-lista", { y: topo - 580.6 * E, duration: 0.45, ease: "power3.inOut" }, 13.72);
+      tl.to("#c-lista", { y: topo - 393.8 * E, duration: 0.45, ease: "power3.inOut" }, 14.75);
+      tl.to("#c-lista", { y: topo, duration: 0.5, ease: "power3.inOut" }, 15.75);
+      const bx = 100 + 270 * E, by = topo + 46 * E;
+      gsap.set("#c-dedo", { x: 1180, y: 1500, autoAlpha: 1 });
+      tl.to("#c-dedo", { x: bx, y: by, duration: 0.5, ease: "power3.out" }, 15.95);
+      tl.to("#c-dedo", { scale: 0.72, duration: 0.08, ease: "power2.in" }, 16.42).to("#c-dedo", { scale: 1, duration: 0.14, ease: "power2.out" }, 16.5);
+
+      /* ---------- D: 16.55 a 53 ---------- */
+      tl.set("#cD", { autoAlpha: 1 }, 16.55).fromTo("#cD", { clipPath: `circle(0px at ${bx}px ${by}px)` }, { clipPath: `circle(1700px at ${bx}px ${by}px)`, duration: 0.45, ease: "power2.in", immediateRender: false }, 16.55);
+      const FT = 0.86, FX = 76, FY = 672; /* telemóvel grande */
+      gsap.set("#d-claro,#d-topo", { autoAlpha: 0 });
+      gsap.set("#d-tel", { x: FX, y: FY, scale: FT });
+      gsap.set("#d-pc", { x: 40, y: 2100, scale: 0.7 });
+      const rolar = (css) => -css * 3;
+      gsap.set("#d-rolo", { y: rolar(118) });
+      for (let i = 1; i <= 7; i++) gsap.set("#f" + i, { autoAlpha: 0 });
+      const forma = (i, t) => { tl.set("#f" + i, { autoAlpha: 1 }, t); if (i === 7) tl.set("#f0,#f1,#f2,#f3,#f4,#f5,#f6", { autoAlpha: 0 }, t); };
+      const noTel = (cx, cy, rolo) => ({ x: FX + cx * 3 * FT, y: FY + (cy - rolo) * 3 * FT });
+      const toque = (alvo, t, chega = 0.45) => {
+        tl.to("#d-dedo", { ...alvo, duration: chega, ease: "power3.inOut" }, t - chega - 0.06);
+        tl.to("#d-dedo", { scale: 0.7, duration: 0.07, ease: "power2.in" }, t - 0.07).to("#d-dedo", { scale: 1, duration: 0.14, ease: "power2.out" }, t);
+      };
+      gsap.set("#d-dedo", { x: 1180, y: 1700, autoAlpha: 1 });
+      toque(noTel(267.5, 352.8, 118), 18.5, 0.7); forma(1, 18.5);
+      tl.to("#d-rolo", { y: rolar(570), duration: 0.6, ease: "power3.inOut" }, 19.35);
+      toque(noTel(103, 718, 570), 20.5); forma(2, 20.5);
+      tl.to("#d-rolo", { y: rolar(690), duration: 0.45, ease: "power3.inOut" }, 20.85);
+      toque(noTel(103, 845, 690), 21.75); forma(3, 21.75);
+      tl.to("#d-rolo", { y: rolar(890), duration: 0.45, ease: "power3.inOut" }, 22.1);
+      toque(noTel(258, 1034, 890), 23.0); forma(4, 23.0);
+      tl.to("#d-rolo", { y: rolar(1340), duration: 0.6, ease: "power3.inOut" }, 23.75); forma(5, 24.05);
+      tl.to("#d-rolo", { y: rolar(1690), duration: 0.6, ease: "power3.inOut" }, 24.75);
+      toque(noTel(55, 1834, 1690), 25.75); forma(6, 25.75);
+      tl.to("#d-rolo", { y: rolar(1820), duration: 0.5, ease: "power3.inOut" }, 26.4);
+      toque(noTel(107, 2049, 1820), 27.5); forma(7, 27.5);
+      tl.set("#d-rolo", { y: rolar(118) }, 27.5);
+      tl.to("#d-dedo", { x: 1200, y: 1800, duration: 0.4, ease: "power2.in" }, 27.75).set("#d-dedo", { autoAlpha: 0 }, 28.2);
+      tl.fromTo("#f7", { scale: 0.9, transformOrigin: "50% 1200px" }, { scale: 1, duration: 0.4, ease: "back.out(1.6)", immediateRender: false }, 27.5);
+
+      /* Telemóvel e computador lado a lado: o pedido passa de um para o outro. */
+      tl.to("#d-claro", { autoAlpha: 1, duration: 0.45, ease: "power2.inOut" }, 30.0);
+      tl.to("#d-tel", { x: 650, y: 1020, scale: 0.36, duration: 0.75, ease: "power3.inOut" }, 29.85);
+      tl.to("#d-pc", { x: 40, y: 640, scale: 0.7, duration: 0.75, ease: "expo.out" }, 30.2);
+      ["#p-ped1", "#p-cal0", "#p-cal1", "#p-cal2", "#p-his0", "#p-his1", "#p-lem0", "#p-lem1"].forEach((s) => gsap.set(s, { autoAlpha: 0 }));
+      tl.to("#p-ped0", { y: -420, duration: 0.7, ease: "power3.inOut" }, 31.1);
+
+      /* Recortes verdadeiros da interface, ampliados. */
+      const recorte = (sel, img, larguraImg, r, s) => {
+        const e = $(sel);
+        e.style.width = r.w * s + "px"; e.style.height = r.h * s + "px";
+        e.style.backgroundImage = `url(assets/cap/${img}.png)`; e.style.backgroundSize = `${larguraImg * s}px auto`; e.style.backgroundPosition = `${-r.x * s}px ${-r.y * s}px`;
+        gsap.set(e, { autoAlpha: 0 });
+      };
+      recorte("#r-pedido", "d-pedidos0", 1280, { x: 64, y: 743.7, w: 568, h: 387.3 }, 1.6);
+      recorte("#r-aviso", "d-aviso1", 560, { x: 1, y: 1, w: 558, h: 80 }, 1.62);
+      recorte("#r-aside", "d-cal1", 1280, { x: 828.4, y: 205.4, w: 387.6, h: 263.6 }, 1.75);
+      recorte("#r-aviso2", "d-aviso2", 542, { x: 1, y: 1, w: 540, h: 54 }, 1.66);
+      recorte("#r-email", "d-email", 576, { x: 0, y: 0, w: 576, h: 178 }, 1.58);
+      recorte("#r-zap", "d-zap", 576, { x: 0, y: 0, w: 576, h: 192 }, 1.58);
+
+      const seta = (x, y, t, chega = 0.5) => {
+        tl.to("#d-seta", { x, y, duration: chega, ease: "power3.inOut" }, t - chega - 0.06);
+        tl.to("#d-seta", { scale: 0.8, duration: 0.07, ease: "power2.in" }, t - 0.07).to("#d-seta", { scale: 1, duration: 0.14, ease: "power2.out" }, t);
+      };
+      const mostra = (s, t) => tl.set(s, { autoAlpha: 1 }, t);
+      gsap.set("#d-seta", { x: 1150, y: 1500, autoAlpha: 1 });
+
+      /* O pedido salta do computador; o dono aceita. */
+      tl.to("#d-tel", { x: 1200, duration: 0.45, ease: "power2.in" }, 32.1);
+      tl.to("#d-pc", { x: 130, y: 1130, scale: 0.64, duration: 0.6, ease: "power3.inOut" }, 32.2);
+      mostra("#r-pedido", 32.4);
+      tl.fromTo("#r-pedido", { x: 170, y: 1300, scale: 0.4 }, { x: 86, y: 560, scale: 1, duration: 0.55, ease: "expo.out", immediateRender: false }, 32.4);
+      const ac = { x: 86 + (22 + 128) * 1.6, y: 560 + (1061.4 - 743.7 + 26) * 1.6 };
+      seta(ac.x, ac.y, 34.0, 0.7);
+      tl.to("#r-pedido", { scale: 0.97, transformOrigin: "50% 50%", duration: 0.07 }, 33.95).to("#r-pedido", { scale: 1, duration: 0.15 }, 34.02);
+      mostra("#p-ped1", 34.0); tl.set("#p-ped1", { y: -420 }, 34.0);
+      mostra("#r-aviso", 34.3);
+      tl.fromTo("#r-aviso", { x: 86, y: 1500, scale: 0.6 }, { x: 86, y: 1200, scale: 1, duration: 0.45, ease: "back.out(1.4)", immediateRender: false }, 34.3);
+      tl.to("#d-seta", { x: 900, y: 1500, duration: 0.5, ease: "power2.inOut" }, 34.5);
+      tl.to("#r-pedido", { x: -1100, rotation: -8, duration: 0.45, ease: "power3.in" }, 35.9);
+      tl.to("#r-aviso", { y: 2000, duration: 0.4, ease: "power3.in" }, 36.05);
+      tl.to("#d-pc", { x: 90, y: 690, scale: 0.7, duration: 0.6, ease: "power3.inOut" }, 36.1);
+      tl.to("#p-ped1", { y: 0, duration: 0.5, ease: "power3.inOut" }, 36.1);
+
+      /* Calendário: dois cliques bloqueiam o dia. */
+      const pcXY = (cx, cy, X, Y, S) => [X + cx * S, Y + cy * S];
+      seta(...pcXY(310, 148, 90, 690, 0.7), 37.0, 0.45); mostra("#p-cal0", 37.0);
+      const CX = 96 - 64 * 1.24, CY = 660 - 200 * 1.24;
+      tl.to("#d-pc", { x: CX, y: CY, scale: 1.24, duration: 0.7, ease: "power3.inOut" }, 37.2);
+      tl.set("#d-topo", { autoAlpha: 1 }, 37.2);
+      seta(...pcXY(752, 645, CX, CY, 1.24), 38.75, 0.6); mostra("#p-cal1", 38.75);
+      mostra("#r-aside", 38.95);
+      tl.fromTo("#r-aside", { x: 1100, y: 690 }, { x: 330, y: 690, duration: 0.5, ease: "expo.out", immediateRender: false }, 38.95);
+      seta(330 + 194 * 1.75, 690 + 218 * 1.75, 40.25, 0.6); mostra("#p-cal2", 40.25);
+      tl.to("#r-aside", { x: 1150, duration: 0.35, ease: "power3.in" }, 40.4);
+      mostra("#r-aviso2", 40.75);
+      tl.fromTo("#r-aviso2", { x: 100, y: 1950 }, { x: 100, y: 1330, duration: 0.45, ease: "back.out(1.3)", immediateRender: false }, 40.75);
+      tl.to("#d-seta", { x: 1150, y: 1560, duration: 0.5, ease: "power2.in" }, 40.6);
+      gsap.set("#d-tel2", { x: 200, y: 2050, scale: 0.63 }); gsap.set("#d-rolo2", { y: rolar(118) }); gsap.set("#n1", { autoAlpha: 0 });
+      /* O mesmo dia deixa de estar livre no site. */
+      tl.to("#d-tel2", { y: 640, duration: 0.6, ease: "expo.out" }, 41.3);
+      tl.to("#r-aviso2", { y: 1520, duration: 0.45, ease: "power3.inOut" }, 41.3);
+      mostra("#n1", 42.0);
+      tl.fromTo("#n1", { clipPath: "circle(0px at 935px 1191px)" }, { clipPath: "circle(110px at 935px 1191px)", duration: 0.25, ease: "power2.out", immediateRender: false }, 42.0);
+      tl.to("#r-aviso2", { y: 2050, duration: 0.3, ease: "power2.in" }, 42.85);
+      tl.to("#d-tel2", { y: 2050, duration: 0.4, ease: "power3.in" }, 42.85);
+
+      /* Histórico. */
+      tl.to("#d-pc", { x: 90, y: 690, scale: 0.7, duration: 0.5, ease: "power3.inOut" }, 42.75);
+      seta(...pcXY(465, 148, 90, 690, 0.7), 43.35, 0.4); mostra("#p-his0", 43.35);
+      const HX = 96 - 64 * 1.3, HY = 660 - 215 * 1.3;
+      tl.to("#d-pc", { x: HX, y: HY, scale: 1.3, duration: 0.5, ease: "power3.inOut" }, 43.5);
+      seta(...pcXY(640, 313, HX, HY, 1.3), 44.5, 0.4); mostra("#p-his1", 44.5);
+      const HX2 = 984 - 1216 * 1.3;
+      tl.to("#d-pc", { x: HX2, duration: 0.7, ease: "power3.inOut" }, 44.65);
+      tl.to("#d-seta", { x: 900, y: 1500, duration: 0.6, ease: "power2.inOut" }, 44.65);
+
+      /* Lembretes. */
+      tl.to("#d-pc", { x: 90, y: 690, scale: 0.7, duration: 0.5, ease: "power3.inOut" }, 45.45);
+      seta(...pcXY(630, 148, 90, 690, 0.7), 46.0, 0.35); mostra("#p-lem0", 46.0);
+      const LX = 984 - 1216 * 1.3, LY = 700 - 400 * 1.3;
+      tl.to("#d-pc", { x: 96 - 64 * 1.3, y: LY, scale: 1.3, duration: 0.6, ease: "power3.inOut" }, 46.2);
+      tl.to("#d-pc", { x: LX, duration: 0.7, ease: "power3.inOut" }, 47.2);
+      seta(...pcXY(1132, 588, LX, LY, 1.3), 48.5, 0.6); mostra("#p-lem1", 48.5);
+      tl.set("#d-topo", { autoAlpha: 0 }, 49.3);
+      tl.to("#d-pc", { x: 130, y: 1160, scale: 0.64, duration: 0.6, ease: "power3.inOut" }, 48.65);
+      mostra("#r-email", 48.8);
+      tl.fromTo("#r-email", { x: 84, y: 1500, scale: 0.6 }, { x: 84, y: 640, scale: 1, duration: 0.55, ease: "expo.out", immediateRender: false }, 48.8);
+      mostra("#r-zap", 50.5);
+      tl.fromTo("#r-zap", { x: 1100, y: 970 }, { x: 84, duration: 0.5, ease: "expo.out", immediateRender: false }, 50.5);
+      tl.to("#d-seta", { x: 1150, y: 1700, duration: 0.5, ease: "power2.in" }, 48.9);
+
+      /* ---------- E: 52.95 a 60 ---------- */
+      passagem("#cE", 52.75, -1);
+      gsap.set("#fim-t,#fim-l,#fim-n", { autoAlpha: 0 });
+      tl.set("#fim-t", { autoAlpha: 1 }, 53.6).fromTo("#fim-t", { x: -900 }, { x: 0, duration: 0.5, ease: "expo.out", immediateRender: false }, 53.6);
+      tl.set("#fim-l", { autoAlpha: 1 }, 55.0).fromTo("#fim-l", { scale: 0.5, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.4, ease: "back.out(1.7)", immediateRender: false }, 55.0);
+      tl.set("#fim-n", { autoAlpha: 1 }, 56.0).fromTo("#fim-n", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, 56.0);
+      tl.to({}, { duration: 0.01 }, 59.99);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
+
+
+
+
